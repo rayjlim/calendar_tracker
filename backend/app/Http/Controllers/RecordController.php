@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Http\Controllers;
 
 use App\Models\Record;
@@ -18,11 +17,11 @@ class RecordController extends Controller
     {
         $params = $request->all();
 
-        $params['goal'] =  $params['goal'] ?? 'weight';
+        $params['goalId'] =  $params['goalId'] ??  $_ENV['DEFAULT_GOAL_ID'];
         $params['start'] =  $params['start'] ?? date("Y-m-d", strtotime("-2 months"));
         $params['end'] = $params['end'] ?? date('Y-m-d');
 
-        $records = Record::where('goal', 'like', $params['goal'])
+        $records = Record::where('goalID', '=', $params['goalId'])
             ->where('date', '>=', $params['start'])
             ->where('date', '<=',  $params['end'])
             ->orderBy('date')
@@ -50,7 +49,7 @@ class RecordController extends Controller
     public function add(Request $request)
     {
         $record = new Record;
-        $record->goal = $request->goal;
+        $record->goalId = $request->goalId;
         $record->date = $request->date;
         $record->count = $request->count;
         $record->comment = $request->comment;
@@ -93,12 +92,12 @@ class RecordController extends Controller
             '
             SELECT date, count, comment
             FROM `cpc_logs`
-            WHERE goal = ?
+            WHERE goalId = ?
             AND  MONTH(date) = ?
             AND DAY(date) = ?
             ORDER BY YEAR(date) DESC',
             [
-                "weight",
+                $_ENV['DEFAULT_GOAL_ID'],
                 $month,
                 $day
             ]
@@ -119,14 +118,29 @@ class RecordController extends Controller
             '
             SELECT date
             FROM `cpc_logs`
-            WHERE goal = ?
+            WHERE goalId = ?
             AND  YEAR(date) = ?
             ORDER BY date ASC',
             [
-                "weight",
+                $_ENV['DEFAULT_GOAL_ID'],
                 $year
             ]
         );
         return json_encode($entries);
+    }
+    /**
+     * Get record.
+     *
+     * @param  Request  $request
+     * @param  int  $id
+     * @return Response
+     */
+    public function record(Request $request, $id)
+    {
+        $record = Record::with('track')->findOrFail($id);
+
+        return json_encode([
+            'record' => $record
+        ]);
     }
 }

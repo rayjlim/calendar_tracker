@@ -129,11 +129,11 @@ const RecordForm = ({ onUpdate }) => {
         <label htmlFor="goalEntry">Track</label>
         <select
           className="input-field"
-          name="goal"
+          name="goalId"
           id="goalEntry"
           aria-label="Track goal type"
         >
-          <option>weight</option>
+          <option value={1}>weight</option>
         </select>
       </div>
     </form>

@@ -2,10 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Track;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
-
-define("DEFAULT_GOAL", "weight");
 
 class MetricsController extends Controller
 {
@@ -19,7 +18,7 @@ class MetricsController extends Controller
         $params = $request->all();
 
         $params['by'] =  $params['by'] ?? 'month';
-        $params['goal'] =  $params['goal'] ?? DEFAULT_GOAL;
+        $params['goalId'] =  $params['goalId'] ?? $_ENV['DEFAULT_GOAL_ID'];
 
         $MIN_YEAR = ($params['by'] == 'month') ?
             $_ENV['MONTHLY_MIN_YEAR'] : $_ENV['YEARLY_MIN_YEAR'];
@@ -27,33 +26,29 @@ class MetricsController extends Controller
         $params['start'] = $params['start'] ?? $MIN_YEAR . "-01-01";
         $params['end'] = $params['end'] ?? date('Y-m-d');
 
+        $track = Track::findOrFail($params['goalId']);
+
         if ($params['by'] == 'month') {
-            $points = DB::select(
-                '
-                SELECT AVG(count) AS average, MONTH(DATE) AS month
-                FROM  cpc_logs
-                WHERE goal LIKE ?
-                AND year(date) BETWEEN ? AND ?
-                GROUP by MONTH(date)
-                ORDER by MONTH(date) ',
-                [$params['goal'], $params['start'], $params['end']]
-            );
+            $rows = $track->records()
+                ->selectRaw('AVG(count) AS average, MONTH(date) AS month')
+                ->whereYear('date', '>=', $params['start'])
+                ->whereYear('date', '<=', $params['end'])
+                ->groupByRaw('MONTH(date)')
+                ->orderByRaw('MONTH(date)')
+                ->get();
         } else {
-            $points = DB::select(
-                '
-                SELECT YEAR(date) AS year, AVG(count) AS average
-                FROM `cpc_logs`
-                WHERE goal = ?
-                AND year(date) BETWEEN ? AND ?
-                GROUP by YEAR(date)
-                ORDER by YEAR(date) ',
-                [$params['goal'], $params['start'], $params['end']]
-            );
+            $rows = $track->records()
+                ->selectRaw('YEAR(date) AS year, AVG(count) AS average')
+                ->whereYear('date', '>=', $params['start'])
+                ->whereYear('date', '<=', $params['end'])
+                ->groupByRaw('YEAR(date)')
+                ->orderByRaw('YEAR(date)')
+                ->get();
         }
 
         $returnObj = new \stdClass();
         $returnObj->params = $params;
-        $returnObj->data = $points;
+        $returnObj->data = $rows;
 
         return json_encode($returnObj);
     }
@@ -67,7 +62,7 @@ class MetricsController extends Controller
     public function emailReport(Request $request)
     {
         $params = $request->all();
-        $goal = DEFAULT_GOAL;
+        $goalId = $_ENV['DEFAULT_GOAL_ID'];
         $month = $params['month'] ??  date('m');
         $day = $params['day'] ??  date('d');
 
@@ -75,12 +70,12 @@ class MetricsController extends Controller
             '
             SELECT *
             FROM `cpc_logs`
-            WHERE goal = ?
+            WHERE goalId = ?
             AND  MONTH(date) = ?
             AND DAY(date) = ?
             ORDER BY YEAR(date) DESC',
             [
-                "weight",
+                $_ENV['DEFAULT_GOAL_ID'],
                 $month,
                 $day
             ]
@@ -93,11 +88,11 @@ class MetricsController extends Controller
             '
             SELECT YEAR(date) AS year, AVG(count) AS average
             FROM `cpc_logs`
-            WHERE goal = ?
+            WHERE goalId = ?
             AND date BETWEEN ? AND ?
             GROUP BY YEAR(date) ',
             [
-                $goal,
+                $goalId,
                 $ytdStart,
                 $ytdEnd
             ]
@@ -148,24 +143,16 @@ class MetricsController extends Controller
     public function years(Request $request)
     {
         $params = $request->all();
-        $params['goal'] =  $params['goal'] ?? DEFAULT_GOAL;
-
-        $points = DB::select(
-            '
-            SELECT YEAR(DATE) AS year
-            FROM  cpc_logs
-            WHERE goal LIKE ?
-            GROUP BY YEAR(date)
-            ORDER BY YEAR(date) DESC',
-            [$params['goal']]
-        );
-
+        $params['goalId'] =  $params['goalId'] ?? $_ENV['DEFAULT_GOAL_ID'];
+        $track = Track::findOrFail($params['goalId']);
+        $rows = $track->records()
+                ->selectRaw('YEAR(date) AS year')
+                ->groupByRaw('YEAR(date)')
+                ->orderByRaw('YEAR(date) desc')
+                ->get();
         $returnObj = new \stdClass();
         $returnObj->params = $params;
-        $returnObj->data = array_map(
-            fn ($point) => $point->year,
-            $points
-        );
+        $returnObj->data = $rows->pluck('year');
 
         return json_encode($returnObj);
     }

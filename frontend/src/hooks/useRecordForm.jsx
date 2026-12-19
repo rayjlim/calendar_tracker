@@ -49,7 +49,7 @@ const useRecordForm = onUpdate => {
       date: recordDate,
       count: countRef.current.value,
       comment: commentRef.current.value,
-      goal: 'weight',
+      goalId: 1,
     };
     const url = `${REST_ENDPOINT}/record/`;
     try {

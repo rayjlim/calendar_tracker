@@ -18,7 +18,14 @@ class Record extends Model
      * @var array
      */
     protected $fillable = [
-        'goal', 'points', 'date', 'count', 'comment'
+        'goalId',
+        'points',
+        'date',
+        'count',
+        'comment'
     ];
-
+    public function track()
+    {
+        return $this->belongsTo(Track::class, 'goalId', 'id');
+    }
 }

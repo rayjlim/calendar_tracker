@@ -25,7 +25,7 @@ const AggregateSection = () => {
 
   useEffect(() => {
     (async () => {
-      const url = `${REST_ENDPOINT}/years/`;
+      const url = `${REST_ENDPOINT}/years/?goalId=1`;
       try {
         const response = await fetch(url, {
           method: 'GET', // *GET, POST, PUT, DELETE, etc.

@@ -116,4 +116,20 @@ class TrackController extends Controller
             'success' => true
         ]);
     }
+
+    /**
+     * Get records for a track.
+     *
+     * @param  Request  $request
+     * @param  int  $id
+     * @return Response
+     */
+    public function records(Request $request, $id)
+    {
+        $track = Track::findOrFail($id);
+
+        return json_encode([
+            'records' => $track->records()->get()->toArray()
+        ]);
+    }
 }

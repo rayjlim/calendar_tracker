@@ -23,6 +23,7 @@ $router->get('/', function () use ($router) {
 $router->get('/record/', 'RecordController@list');
 $router->post('/record/', 'RecordController@add');
 $router->delete('/record/{id}', 'RecordController@remove');
+$router->get('/record/{id}', 'RecordController@record');
 $router->get('/yearLogs/', 'RecordController@yearLogs');
 
 $router->get('/onThisDay/', 'RecordController@onThisDay');
@@ -32,6 +33,7 @@ $router->post('/track/', 'TrackController@add');
 $router->get('/track/{id}', 'TrackController@get');
 $router->put('/track/{id}', 'TrackController@update');
 $router->delete('/track/{id}', 'TrackController@remove');
+$router->get('/track/{id}/records', 'TrackController@records');
 
 $router->get('/aggregate/', 'MetricsController@get');
 $router->get('/cron/', 'MetricsController@emailReport');

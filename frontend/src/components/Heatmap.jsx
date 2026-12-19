@@ -29,7 +29,7 @@ const Heatmap = () => {
   const getHeatmapData = () => {
     console.log(REST_ENDPOINT);
     (async () => {
-      const url = `${REST_ENDPOINT}/yearLogs/?year=${yearForReport}`;
+      const url = `${REST_ENDPOINT}/yearLogs/?year=${yearForReport}&goalId=1`;
       try {
         const response = await fetch(url, {
           method: 'GET', // *GET, POST, PUT, DELETE, etc.
@@ -75,7 +75,7 @@ const Heatmap = () => {
   };
   const getYearsData = () => {
     (async () => {
-      const url = `${REST_ENDPOINT}/years/`;
+      const url = `${REST_ENDPOINT}/years/?goalId=1`;
       try {
         const response = await fetch(url, {
           method: 'GET', // *GET, POST, PUT, DELETE, etc.

@@ -18,8 +18,15 @@ class Track extends Model
      * @var array
      */
     protected $fillable = [
-        'name', 'type', 'shortcode', 'is_archived', 'points',
-        'goal_value', 'goal_date', 'average_over_time', 'average_period'
+        'name',
+        'type',
+        'shortcode',
+        'is_archived',
+        'points',
+        'goal_value',
+        'goal_date',
+        'average_over_time',
+        'average_period'
     ];
 
     /**
@@ -32,4 +39,9 @@ class Track extends Model
         'average_over_time' => 'boolean',
         'goal_date' => 'date',
     ];
+
+    public function records()
+    {
+        return $this->hasMany(Record::class, 'goalId', 'id');
+    }
 }
