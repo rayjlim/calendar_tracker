@@ -27,6 +27,12 @@ $router->get('/yearLogs/', 'RecordController@yearLogs');
 
 $router->get('/onThisDay/', 'RecordController@onThisDay');
 
+$router->get('/track/', 'TrackController@list');
+$router->post('/track/', 'TrackController@add');
+$router->get('/track/{id}', 'TrackController@get');
+$router->put('/track/{id}', 'TrackController@update');
+$router->delete('/track/{id}', 'TrackController@remove');
+
 $router->get('/aggregate/', 'MetricsController@get');
 $router->get('/cron/', 'MetricsController@emailReport');
 $router->get('/years/', 'MetricsController@years');
