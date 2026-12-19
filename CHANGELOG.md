@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [4.9.0](https://github.com/rayjlim/calendar_tracker/compare/v4.8.4...v4.9.0) (2026-12-19)
+
+
+### Features
+
+* ✨ add track resource with CRUD endpoints ([aed920d](https://github.com/rayjlim/calendar_tracker/commit/aed920d47ebfa8c82debd1824a972fcdc1215024))
+
 ### [4.8.4](https://github.com/rayjlim/calendar_tracker/compare/v4.8.3...v4.8.4) (2025-07-15)
 
 
