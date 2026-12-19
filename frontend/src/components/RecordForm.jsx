@@ -125,16 +125,7 @@ const RecordForm = ({ onUpdate }) => {
         >
           -1 day
         </button>
-        {/* eslint-disable-next-line  */}
-        <label htmlFor="goalEntry">Track</label>
-        <select
-          className="input-field"
-          name="goalId"
-          id="goalEntry"
-          aria-label="Track goal type"
-        >
-          <option value={1}>weight</option>
-        </select>
+        <input type="hidden" name="goalId" value={1} />
       </div>
     </form>
   );

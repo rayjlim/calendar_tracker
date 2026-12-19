@@ -2,6 +2,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Record;
+use App\Models\Track;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -114,19 +115,14 @@ class RecordController extends Controller
         $params = $request->all();
         $year =  $params['year'] ?? date('Y');
 
-        $entries = DB::select(
-            '
-            SELECT date
-            FROM `cpc_logs`
-            WHERE goalId = ?
-            AND  YEAR(date) = ?
-            ORDER BY date ASC',
-            [
-                $_ENV['DEFAULT_GOAL_ID'],
-                $year
-            ]
-        );
-        return json_encode($entries);
+        $records = Track::findOrFail($_ENV['DEFAULT_GOAL_ID'])
+            ->records()
+            ->select('date')
+            ->whereYear('date', $year)
+            ->orderBy('date')
+            ->get();
+
+        return json_encode($records);
     }
     /**
      * Get record.

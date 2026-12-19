@@ -27,7 +27,7 @@ class TrackController extends Controller
             $query->where('is_archived', $params['is_archived']);
         }
 
-        $tracks = $query->orderBy('name')->get()->toArray();
+        $tracks = $query->orderBy('goal_start_date')->get()->toArray();
 
         return json_encode([
             'data' => $tracks,

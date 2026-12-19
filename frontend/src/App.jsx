@@ -1,7 +1,9 @@
-import React, { memo, Suspense, lazy } from 'react';
+import React, {
+  memo, Suspense, lazy, useState,
+} from 'react';
 import PropTypes from 'prop-types';
 import {
-  AppRegistry, View, ActivityIndicator,
+  AppRegistry, View, ActivityIndicator, Button,
   // eslint-disable-next-line import/no-unresolved
 } from 'react-native';
 import { ToastContainer } from 'react-toastify';
@@ -13,6 +15,7 @@ import AggregateSection from './components/AggregateSection';
 import DevRibbon from './components/DevRibbon';
 import Header from './components/Header';
 import SameDaySection from './components/SameDaySection';
+import TrackManager from './components/TrackManager';
 import ErrorBoundary from './components/ErrorBoundary';
 
 import useApp from './hooks/useApp';
@@ -72,6 +75,7 @@ const App = () => {
   const {
     getChartData, isLoading, chartData, metrics, goal, trendData,
   } = useApp();
+  const [showTracks, setShowTracks] = useState(false);
 
   return (
     <ErrorBoundary>
@@ -80,17 +84,29 @@ const App = () => {
         <ToastContainer />
         <View style={styles.appContainer}>
           <Header title="Tracker App" subtitle={`v${pkg.version}`} />
-          <RecordForm onUpdate={getChartData} />
-          {isLoading ? (
-            <LoadingSpinner />
-          ) : (
-            <MainContent
-              chartData={chartData}
-              metrics={metrics}
-              goal={goal}
-              trendData={trendData}
-              getChartData={getChartData}
+          <View>
+            <Button
+              title={showTracks ? 'Back to Dashboard' : 'Manage Tracks'}
+              onPress={() => setShowTracks(prev => !prev)}
             />
+          </View>
+          {showTracks ? (
+            <TrackManager />
+          ) : (
+            <>
+              <RecordForm onUpdate={getChartData} />
+              {isLoading ? (
+                <LoadingSpinner />
+              ) : (
+                <MainContent
+                  chartData={chartData}
+                  metrics={metrics}
+                  goal={goal}
+                  trendData={trendData}
+                  getChartData={getChartData}
+                />
+              )}
+            </>
           )}
         </View>
       </Suspense>
