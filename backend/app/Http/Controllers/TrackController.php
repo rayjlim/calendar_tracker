@@ -61,11 +61,14 @@ class TrackController extends Controller
         $track = new Track;
         $track->name = $request->name;
         $track->type = $request->type;
+        $track->is_daily_chain = $request->input('is_daily_chain', 0);
+        $track->is_weekly_chain = $request->input('is_weekly_chain', 0);
         $track->shortcode = $request->shortcode;
         $track->is_archived = $request->input('is_archived', 0);
         $track->points = $request->points;
         $track->goal_value = $request->goal_value;
-        $track->goal_date = $request->goal_date;
+        $track->goal_start_date = $request->goal_start_date;
+        $track->goal_target_date = $request->input('goal_target_date', '2000-01-01');
         $track->average_over_time = $request->input('average_over_time', 0);
         $track->average_period = $request->average_period;
 
