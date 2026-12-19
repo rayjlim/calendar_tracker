@@ -1,46 +1,117 @@
-[![PHP Composer](https://github.com/rayjlim/calendar_tracker/actions/workflows/php.yml/badge.svg)](https://github.com/rayjlim/calendar_tracker/actions/workflows/php.yml) 
+[![PHP Composer](https://github.com/rayjlim/calendar_tracker/actions/workflows/php.yml/badge.svg)](https://github.com/rayjlim/calendar_tracker/actions/workflows/php.yml)
 [![Node.js CI](https://github.com/rayjlim/calendar_tracker/actions/workflows/node.js.yml/badge.svg)](https://github.com/rayjlim/calendar_tracker/actions/workflows/node.js.yml)
+
 # Calendar Tracker
 
-A personal project for tracking goals with inspiration from the Strides app
+A personal goal-tracking application inspired by the [Strides](https://www.stridesapp.com/) app.
 
-For the frontend, it uses React Native Web and Chart.js
+The project is split into a Lumen (Laravel) REST API backend and a React Native Web frontend
+that visualizes tracked goals with Chart.js.
 
-## Setup
+## Features
+
+- REST API for logging and retrieving goal records
+- Configurable tracks, each with its own goal target, points, and averaging period
+- Yearly and same-day analytics endpoints
+- Aggregated metrics and scheduled email reports
+- Chart-based frontend for trends, heatmaps, and progress
+
+## Tech Stack
+
+| Layer | Technology |
+| --- | --- |
+| Backend | PHP 7.3+ / 8.0, Lumen 8 |
+| Frontend | React 17, React Native Web, Chart.js 4 |
+| Testing | PHPUnit, Codeception (backend); React Testing Library (frontend) |
+| Tooling | Composer, npm |
+
+## Project Structure
+
+```
+calendar_tracker/
+├── backend/     Lumen API (routes, controllers, models, database)
+├── frontend/    React Native Web client
+├── docs/        Additional documentation
+└── scripts/     Deployment and release helpers
+```
+
+## Getting Started
+
+### Prerequisites
+
+- PHP 7.3 or 8.0 with the `xml` and `mbstring` extensions
+- [Composer](https://getcomposer.org/)
+- Node.js and npm
+- A MySQL-compatible database
+
+On Debian/Ubuntu, the PHP packages can be installed with:
+
+```bash
+apt install php8.2 php8.2-cli php8.2-common php8.2-xml php8.2-mbstring
+```
+
+### Backend Setup
+
+```bash
+cd backend
+composer install
+```
+
+1. Create the database using the schema under `backend/database/migrations/`.
+2. Copy `.env.example` to `.env` (and `.env.production` for deployments), then update the
+   database credentials and application settings.
+
+This sets up the API.
+
+### Frontend Setup
+
+```bash
+cd frontend
+npm install
+npm run start
+```
+
+## Available Scripts
 
 ### Backend
 
-Go to `backend` folder
-Requires `composer`
-Run `composer install`  
-Create the DB using `config\base.sql`  
-Use `.env.example` as template for `.env` and `.env.production`; edit accordingly.  
-
-That sets up the API.
-
-> in linux, requires `apt install php8.2 php8.2-cli php8.2-common php8.2-xml php8.2-mbstring`
+| Command | Description |
+| --- | --- |
+| `vendor/bin/phpunit` | Run the test suite |
+| `vendor/bin/phpcs` | Lint the source (`cs-ruleset.xml`) |
+| `vendor/bin/phpstan analyse` | Static analysis |
+| `vendor/bin/codecept run unit` | Run Codeception unit tests |
 
 ### Frontend
 
-Go in to the `frontend` folder
+| Command | Description |
+| --- | --- |
+| `npm run start` | Start the development server |
+| `npm run build` | Create a production build |
+| `npm run test` | Run the test suite |
+| `npm run analyze` | Inspect the production bundle size |
 
-`npm run start`
+## Documentation
 
-## Footnote
+See the [additional docs](docs/index.md) for project notes and the
+[GitHub issue tracker](https://github.com/rayjlim/calendar_tracker/issues) for open work.
 
-See [Additional Docs](docs/index.md)
+## Troubleshooting
 
-[github](https://github.com/rayjlim/calendar_tracker)  
+### Deployment error
 
-## Deployment Error
+```
+Parse error: syntax error, unexpected '?', expecting variable (T_VARIABLE)
+in .../vendor/slim/slim/Slim/Factory/AppFactory.php on line 84
+```
 
-`Parse error: syntax error, unexpected '?', expecting variable (T_VARIABLE) in /home4/lilplayt/public_html/tracks/vendor/slim/slim/Slim/Factory/AppFactory.php on line 84`
-> caused by bluehost setting old version of php; fix by applying proper version to domain.
+This is caused by the host running an outdated PHP version. Set the domain to use a
+supported PHP version (8.0+) to resolve it.
 
-## backend note
+## License
 
-// ,"lint": "vendor/bin/phpcs --standard=cs-ruleset.xml src",
-// "lint:second-ver": "vendor/bin/phpcs --config-set default_standard PSR2",
-// "analyze": "vendor/bin/phpstan analyse --level 8 src tests",
-// "test": "vendor/bin/codecept run unit",
-// "test:watch": "vendor/bin/phpunit-watcher watch",
+Released under the [MIT License](LICENSE).
+
+## Links
+
+- [Repository](https://github.com/rayjlim/calendar_tracker)
