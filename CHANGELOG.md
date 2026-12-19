@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [4.10.0](https://github.com/rayjlim/calendar_tracker/compare/v4.9.0...v4.10.0) (2026-12-19)
+
+
+### Features
+
+* ✨ [#154](https://github.com/rayjlim/calendar_tracker/issues/154) replace string goal with goalId foreign key for tracks ([5ea7582](https://github.com/rayjlim/calendar_tracker/commit/5ea7582bd0c8cd6b66482880d6ee04468a9b57ec))
+* ✨ update README with full project details and setup steps ([b107ea2](https://github.com/rayjlim/calendar_tracker/commit/b107ea2b5c8bec323b1bba33a57c77631465c0a1))
+* **Track:** ✨ [#155](https://github.com/rayjlim/calendar_tracker/issues/155) add chain fields and split goal date into start/target ([c578a34](https://github.com/rayjlim/calendar_tracker/commit/c578a345aa7b913e86f06d6bfafb6796d72c1589))
+* **Track:** ✨ [#155](https://github.com/rayjlim/calendar_tracker/issues/155) add track management feature ([fd50d9c](https://github.com/rayjlim/calendar_tracker/commit/fd50d9c90baf8507a667426aeeebcd98aea32170))
+
 ## [4.9.0](https://github.com/rayjlim/calendar_tracker/compare/v4.8.4...v4.9.0) (2026-12-19)
 
 
