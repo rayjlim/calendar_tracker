@@ -8,6 +8,7 @@ import {
 import { toast } from 'react-toastify';
 
 import { REST_ENDPOINT } from '../constants';
+import LogRecord from './LogRecord';
 import '../styles/recordForm.css';
 import 'react-toastify/dist/ReactToastify.css';
 
@@ -163,6 +164,7 @@ const TrackManager = () => {
       <Text style={styles.heading}>
         {editingId ? `Edit Track #${editingId}` : 'Add Track'}
       </Text>
+      <LogRecord tracks={tracks} />
       <form onSubmit={saveTrack}>
         <View style={styles.form}>
           <View style={styles.field}>
