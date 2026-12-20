@@ -1,5 +1,5 @@
 import React, {
-  memo, Suspense, lazy, useState,
+  memo, Suspense, lazy, useState, useEffect,
 } from 'react';
 import PropTypes from 'prop-types';
 import {
@@ -75,7 +75,19 @@ const App = () => {
   const {
     getChartData, isLoading, chartData, metrics, goal, trendData,
   } = useApp();
-  const [showTracks, setShowTracks] = useState(false);
+  const [showTracks, setShowTracks] = useState(
+    () => window.location.hash === '#tracks',
+  );
+
+  useEffect(() => {
+    const syncFromHash = () => setShowTracks(window.location.hash === '#tracks');
+    window.addEventListener('hashchange', syncFromHash);
+    return () => window.removeEventListener('hashchange', syncFromHash);
+  }, []);
+
+  const toggleTracks = () => {
+    window.location.hash = showTracks ? '' : '#tracks';
+  };
 
   return (
     <ErrorBoundary>
@@ -87,7 +99,7 @@ const App = () => {
           <View>
             <Button
               title={showTracks ? 'Back to Dashboard' : 'Manage Tracks'}
-              onPress={() => setShowTracks(prev => !prev)}
+              onPress={toggleTracks}
             />
           </View>
           {showTracks ? (
