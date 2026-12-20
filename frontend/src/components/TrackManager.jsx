@@ -9,8 +9,33 @@ import { toast } from 'react-toastify';
 
 import { REST_ENDPOINT } from '../constants';
 import LogRecord from './LogRecord';
+import TrackRecords from './TrackRecords';
 import '../styles/recordForm.css';
 import 'react-toastify/dist/ReactToastify.css';
+
+const EditIcon = () => (
+  <svg
+    viewBox="0 0 24 24"
+    width="16"
+    height="16"
+    fill="currentColor"
+    aria-hidden="true"
+  >
+    <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z" />
+  </svg>
+);
+
+const DeleteIcon = () => (
+  <svg
+    viewBox="0 0 24 24"
+    width="16"
+    height="16"
+    fill="currentColor"
+    aria-hidden="true"
+  >
+    <path d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z" />
+  </svg>
+);
 
 const EMPTY_FORM = {
   name: '',
@@ -60,7 +85,16 @@ const styles = StyleSheet.create({
   },
   cell: {
     flex: 1,
+    minWidth: 0,
     padding: '0 .25rem',
+  },
+  nameCell: {
+    display: 'flex',
+    flexDirection: 'row',
+    alignItems: 'center',
+    flex: 2,
+    minWidth: '25%',
+    gap: '.25rem',
   },
 });
 
@@ -69,6 +103,7 @@ const TrackManager = () => {
   const [form, setForm] = useState(EMPTY_FORM);
   const [editingId, setEditingId] = useState(null);
   const [isSaving, setIsSaving] = useState(false);
+  const [selectedTrack, setSelectedTrack] = useState(null);
 
   const fetchTracks = async () => {
     const url = `${REST_ENDPOINT}/track/`;
@@ -158,6 +193,15 @@ const TrackManager = () => {
   };
 
   const submitLabel = editingId ? 'Update' : 'Add';
+
+  if (selectedTrack) {
+    return (
+      <TrackRecords
+        track={selectedTrack}
+        onBack={() => setSelectedTrack(null)}
+      />
+    );
+  }
 
   return (
     <View style={styles.container}>
@@ -319,50 +363,44 @@ const TrackManager = () => {
 
       <View>
         <View style={styles.row}>
-          <Text style={styles.cell}>ID</Text>
-          <Text style={styles.cell}>Name</Text>
-          <Text style={styles.cell}>Type</Text>
+          <Text style={[styles.cell, styles.nameCell]}>Name</Text>
           <Text style={styles.cell}>Daily chain</Text>
           <Text style={styles.cell}>Weekly chain</Text>
-          <Text style={styles.cell}>Shortcode</Text>
-          <Text style={styles.cell}>Points</Text>
-          <Text style={styles.cell}>Goal value</Text>
-          <Text style={styles.cell}>Goal start date</Text>
-          <Text style={styles.cell}>Goal target date</Text>
-          <Text style={styles.cell}>Avg period</Text>
           <Text style={styles.cell}>Archived</Text>
-          <Text style={styles.cell}>Avg over time</Text>
           <Text style={styles.cell}>Actions</Text>
         </View>
         {tracks.map(track => (
           <View style={styles.row} key={track.id}>
-            <Text style={styles.cell}>{track.id}</Text>
-            <Text style={styles.cell}>{track.name}</Text>
-            <Text style={styles.cell}>{track.type}</Text>
-            <Text style={styles.cell}>{track.is_daily_chain ? 'Yes' : 'No'}</Text>
-            <Text style={styles.cell}>{track.is_weekly_chain ? 'Yes' : 'No'}</Text>
-            <Text style={styles.cell}>{track.shortcode}</Text>
-            <Text style={styles.cell}>{track.points}</Text>
-            <Text style={styles.cell}>{track.goal_value}</Text>
-            <Text style={styles.cell}>{track.goal_start_date}</Text>
-            <Text style={styles.cell}>{track.goal_target_date}</Text>
-            <Text style={styles.cell}>{track.average_period}</Text>
-            <Text style={styles.cell}>{track.is_archived ? 'Yes' : 'No'}</Text>
-            <Text style={styles.cell}>{track.average_over_time ? 'Yes' : 'No'}</Text>
-            <View style={styles.cell}>
+            <View style={[styles.cell, styles.nameCell]}>
               <button
                 type="button"
-                className="action-button blue-button"
-                onClick={() => startEdit(track)}
+                className="link-button"
+                onClick={() => setSelectedTrack(track)}
               >
-                Edit
+                {track.name}
               </button>
               <button
                 type="button"
-                className="action-button destructive-button"
+                className="icon-button"
+                title="Edit track"
+                aria-label="Edit track"
+                onClick={() => startEdit(track)}
+              >
+                <EditIcon />
+              </button>
+            </View>
+            <Text style={styles.cell}>{track.is_daily_chain ? 'Yes' : 'No'}</Text>
+            <Text style={styles.cell}>{track.is_weekly_chain ? 'Yes' : 'No'}</Text>
+            <Text style={styles.cell}>{track.is_archived ? 'Yes' : 'No'}</Text>
+            <View style={styles.cell}>
+              <button
+                type="button"
+                className="icon-button delete-icon"
+                title="Delete track"
+                aria-label="Delete track"
                 onClick={() => deleteTrack(track.id)}
               >
-                Delete
+                <DeleteIcon />
               </button>
             </View>
           </View>
