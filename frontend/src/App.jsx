@@ -76,17 +76,17 @@ const App = () => {
     getChartData, isLoading, chartData, metrics, goal, trendData,
   } = useApp();
   const [showTracks, setShowTracks] = useState(
-    () => window.location.hash === '#tracks',
+    () => window.location.hash !== '#dashboard',
   );
 
   useEffect(() => {
-    const syncFromHash = () => setShowTracks(window.location.hash === '#tracks');
+    const syncFromHash = () => setShowTracks(window.location.hash !== '#dashboard');
     window.addEventListener('hashchange', syncFromHash);
     return () => window.removeEventListener('hashchange', syncFromHash);
   }, []);
 
   const toggleTracks = () => {
-    window.location.hash = showTracks ? '' : '#tracks';
+    window.location.hash = showTracks ? '#dashboard' : '';
   };
 
   return (

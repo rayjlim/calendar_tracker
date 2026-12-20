@@ -105,6 +105,20 @@
   min-width: 0;
 }
 
+.range-button {
+  width: auto;
+  white-space: nowrap;
+}
+
+.range-button.active {
+  background-color: #2da44e;
+}
+
+.chain-heatmap {
+  overflow-x: auto;
+  margin-top: .5rem;
+}
+
 .actions-container {
 
 }

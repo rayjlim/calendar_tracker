@@ -132,7 +132,7 @@ class TrackController extends Controller
         $track = Track::findOrFail($id);
 
         return json_encode([
-            'records' => $track->records()->get()->toArray()
+            'records' => $track->records()->orderBy('date')->get()->toArray()
         ]);
     }
 }

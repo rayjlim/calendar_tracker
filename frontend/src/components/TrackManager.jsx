@@ -205,10 +205,58 @@ const TrackManager = () => {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.heading}>
-        {editingId ? `Edit Track #${editingId}` : 'Add Track'}
-      </Text>
       <LogRecord tracks={tracks} />
+      <View>
+        <Text style={styles.heading}>
+          Tracks
+        </Text>
+        <View style={styles.row}>
+          <Text style={[styles.cell, styles.nameCell]}>Name</Text>
+          <Text style={styles.cell}>Daily chain</Text>
+          <Text style={styles.cell}>Weekly chain</Text>
+          <Text style={styles.cell}>Archived</Text>
+          <Text style={styles.cell}>Actions</Text>
+        </View>
+        {tracks.map(track => (
+          <View style={styles.row} key={track.id}>
+            <View style={[styles.cell, styles.nameCell]}>
+              <button
+                type="button"
+                className="link-button"
+                onClick={() => setSelectedTrack(track)}
+              >
+                {track.name}
+              </button>
+              <button
+                type="button"
+                className="icon-button"
+                title="Edit track"
+                aria-label="Edit track"
+                onClick={() => startEdit(track)}
+              >
+                <EditIcon />
+              </button>
+            </View>
+            <Text style={styles.cell}>{track.is_daily_chain ? 'Yes' : 'No'}</Text>
+            <Text style={styles.cell}>{track.is_weekly_chain ? 'Yes' : 'No'}</Text>
+            <Text style={styles.cell}>{track.is_archived ? 'Yes' : 'No'}</Text>
+            <View style={styles.cell}>
+              <button
+                type="button"
+                className="icon-button delete-icon"
+                title="Delete track"
+                aria-label="Delete track"
+                onClick={() => deleteTrack(track.id)}
+              >
+                <DeleteIcon />
+              </button>
+            </View>
+          </View>
+        ))}
+      </View>
+      <Text style={styles.heading}>
+        {editingId ? `Edit Track #${form.name}` : 'Add Track'}
+      </Text>
       <form onSubmit={saveTrack}>
         <View style={styles.form}>
           <View style={styles.field}>
@@ -360,52 +408,6 @@ const TrackManager = () => {
           )}
         </View>
       </form>
-
-      <View>
-        <View style={styles.row}>
-          <Text style={[styles.cell, styles.nameCell]}>Name</Text>
-          <Text style={styles.cell}>Daily chain</Text>
-          <Text style={styles.cell}>Weekly chain</Text>
-          <Text style={styles.cell}>Archived</Text>
-          <Text style={styles.cell}>Actions</Text>
-        </View>
-        {tracks.map(track => (
-          <View style={styles.row} key={track.id}>
-            <View style={[styles.cell, styles.nameCell]}>
-              <button
-                type="button"
-                className="link-button"
-                onClick={() => setSelectedTrack(track)}
-              >
-                {track.name}
-              </button>
-              <button
-                type="button"
-                className="icon-button"
-                title="Edit track"
-                aria-label="Edit track"
-                onClick={() => startEdit(track)}
-              >
-                <EditIcon />
-              </button>
-            </View>
-            <Text style={styles.cell}>{track.is_daily_chain ? 'Yes' : 'No'}</Text>
-            <Text style={styles.cell}>{track.is_weekly_chain ? 'Yes' : 'No'}</Text>
-            <Text style={styles.cell}>{track.is_archived ? 'Yes' : 'No'}</Text>
-            <View style={styles.cell}>
-              <button
-                type="button"
-                className="icon-button delete-icon"
-                title="Delete track"
-                aria-label="Delete track"
-                onClick={() => deleteTrack(track.id)}
-              >
-                <DeleteIcon />
-              </button>
-            </View>
-          </View>
-        ))}
-      </View>
     </View>
   );
 };
