@@ -18,7 +18,7 @@ class RecordController extends Controller
     {
         $params = $request->all();
 
-        $params['goalId'] =  $params['goalId'] ??  $_ENV['DEFAULT_GOAL_ID'];
+        $params['goalId'] =  $params['goalId'] ??  1; //$_ENV['DEFAULT_GOAL_ID']
         $params['start'] =  $params['start'] ?? date("Y-m-d", strtotime("-2 months"));
         $params['end'] = $params['end'] ?? date('Y-m-d');
 
