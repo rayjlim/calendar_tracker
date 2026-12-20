@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [4.11.0](https://github.com/rayjlim/calendar_tracker/compare/v4.10.0...v4.11.0) (2026-12-20)
+
+
+### Features
+
+* ✨ [#156](https://github.com/rayjlim/calendar_tracker/issues/156) add log record functionality to TrackManager ([183f846](https://github.com/rayjlim/calendar_tracker/commit/183f84690c438fd0f1f9086504bd60682f592507))
+* ✨[#156](https://github.com/rayjlim/calendar_tracker/issues/156)  add track records view component ([c9d445a](https://github.com/rayjlim/calendar_tracker/commit/c9d445a47a1e5e0d356fb4bb88d95a500ed11499))
+
+
+### Bug Fixes
+
+* **heatmap:** 🐛 [#153](https://github.com/rayjlim/calendar_tracker/issues/153) resolve timezone issues and add day highlighting ([0eb3c75](https://github.com/rayjlim/calendar_tracker/commit/0eb3c75dfdde620ca0c591f1498613aebf4769b9))
+
 ## [4.10.0](https://github.com/rayjlim/calendar_tracker/compare/v4.9.0...v4.10.0) (2026-12-19)
 
 
