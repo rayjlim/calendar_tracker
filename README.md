@@ -3,7 +3,7 @@
 
 # Calendar Tracker
 
-A personal goal-tracking application inspired by the [Strides](https://www.stridesapp.com/) app.
+A personal goal-tracking application inspired by the [Strides](https://www.stridesapp.com/), Habit, and Don't break the Chain apps.
 
 The project is split into a Lumen (Laravel) REST API backend and a React Native Web frontend
 that visualizes tracked goals with Chart.js.
