@@ -141,14 +141,6 @@ const LogRecord = ({ tracks }) => {
               >
                 +1
               </button>
-              <button
-                type="submit"
-                value="-1"
-                disabled={savingId === track.id}
-                className="action-button destructive-button"
-              >
-                -1
-              </button>
             </View>
           </View>
         </form>

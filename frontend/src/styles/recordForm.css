@@ -119,6 +119,12 @@
   margin-top: .5rem;
 }
 
+.chain-heatmap svg {
+  display: block;
+  height: 160px;
+  width: auto;
+}
+
 .actions-container {
 
 }
