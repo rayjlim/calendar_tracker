@@ -16,27 +16,29 @@ import 'react-calendar-heatmap/dist/styles.css';
 
 const MILLISECONDS_PER_DAY = 24 * 60 * 60 * 1000;
 
-// Parse a value (Date or "YYYY-MM-DD" string) into a local-midnight Date.
-// react-calendar-heatmap parses strings with `new Date(...)`, which treats
-// them as UTC and shifts every cell by a day in non-UTC timezones.
+// Parse dates locally. The heatmap floors elapsed 24-hour periods from the
+// grid's first midnight, so use noon for values to allow for daylight saving.
 const toLocalDate = value => {
   if (value instanceof Date) {
-    return new Date(value.getFullYear(), value.getMonth(), value.getDate());
+    return new Date(value.getFullYear(), value.getMonth(), value.getDate(), 12);
   }
   const [year, month, day] = String(value).slice(0, 10).split('-').map(Number);
-  return new Date(year, month - 1, day);
+  return new Date(year, month - 1, day, 12);
 };
 
 const Heatmap = () => {
+  const today = new Date();
+  const currentYear = String(today.getFullYear());
   const [showSection, setShowSection] = useState(true);
   const [yearLogs, setYearLogs] = useState([]);
   const [yearsList, setYearsList] = useState([]);
-  const [yearForReport, setYearForReport] = useState('2025');
+  const [yearForReport, setYearForReport] = useState(currentYear);
 
+  // The API only returns years that already have records.
+  const yearOptions = [...new Set([currentYear, ...yearsList.map(String)])];
   const yearNumber = Number(yearForReport);
   // The grid begins on the Sunday of the week containing January 1st.
   const gridBase = new Date(yearNumber, 0, 1 - new Date(yearNumber, 0, 1).getDay());
-  const today = new Date();
   const todayIndex = Math.round(
     (new Date(today.getFullYear(), today.getMonth(), today.getDate()) - gridBase)
       / MILLISECONDS_PER_DAY,
@@ -69,19 +71,10 @@ const Heatmap = () => {
             count: 2,
           }));
 
-          if (yearForReport === '2025') {
-            const endOfYear = new Date(yearNumber, 11, 31); // December 31st
-            let currentDate = toLocalDate(new Date());
-
-            while (currentDate <= endOfYear) {
-              countResults.push({
-                date: new Date(currentDate),
-                count: 4, // Customize the value if needed
-              });
-              currentDate = new Date(currentDate);
-              currentDate.setDate(currentDate.getDate() + 1);
-              // Increment by 1 day
-            }
+          const currentDate = toLocalDate(today);
+          while (currentDate.getFullYear() === yearNumber) {
+            countResults.push({ date: new Date(currentDate), count: 4 });
+            currentDate.setDate(currentDate.getDate() + 1);
           }
 
           setYearLogs([...countResults]);
@@ -140,18 +133,20 @@ const Heatmap = () => {
         {showSection && (
           <>
             <select
+              value={yearForReport}
               onChange={e => {
                 setYearForReport(e.target.value);
               }}
             >
-              {yearsList.map(year => (
+              {yearOptions.map(year => (
                 <option value={year} key={year}>
                   {year}
                 </option>
               ))}
             </select>
+            {/* react-calendar-heatmap excludes startDate, so start just before January 1. */}
             <CalendarHeatmap
-              startDate={new Date(yearNumber, 0, 1)}
+              startDate={new Date(yearNumber, 0, 0)}
               endDate={new Date(yearNumber, 11, 31)}
               values={yearLogs}
               onClick={value => alert(value.date)}
