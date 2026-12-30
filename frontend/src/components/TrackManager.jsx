@@ -205,7 +205,7 @@ const TrackManager = () => {
 
   return (
     <View style={styles.container}>
-      <LogRecord tracks={tracks} />
+      <LogRecord tracks={tracks} onViewReport={setSelectedTrack} />
       <View>
         <Text style={styles.heading}>
           Tracks

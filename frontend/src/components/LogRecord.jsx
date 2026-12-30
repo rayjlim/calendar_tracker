@@ -59,7 +59,7 @@ const styles = StyleSheet.create({
   },
 });
 
-const LogRecord = ({ tracks }) => {
+const LogRecord = ({ tracks, onViewReport }) => {
   const [date, setDate] = useState(todayString());
   const [comments, setComments] = useState({});
   const [savingId, setSavingId] = useState(null);
@@ -122,7 +122,15 @@ const LogRecord = ({ tracks }) => {
       {nonArchivedTracks.map(track => (
         <form key={track.id} onSubmit={e => submitRecord(e, track.id)}>
           <View style={styles.row}>
-            <Text style={styles.cell}>{track.name}</Text>
+            <View style={styles.cell}>
+              <button
+                type="button"
+                className="link-button"
+                onClick={() => onViewReport(track)}
+              >
+                {track.name}
+              </button>
+            </View>
             <View style={styles.cell}>
               <input
                 className="input-field"
@@ -151,6 +159,7 @@ const LogRecord = ({ tracks }) => {
 
 LogRecord.propTypes = {
   tracks: PropTypes.array.isRequired,
+  onViewReport: PropTypes.func.isRequired,
 };
 
 export default LogRecord;
